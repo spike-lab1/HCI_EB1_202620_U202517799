@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuella | Universidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- ENCABEZADO GLOBAL (Común a los 3 segmentos) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="EcoHuella">
+        <!-- Logo de hoja de árbol (SVG inline para evitar rutas rotas) -->
+        <svg class="brand-leaf" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="Logo de hoja de árbol EcoHuella">
+          <path d="M29 6C17 6 8 13 7 25c0 1.5.2 3 .6 4.4C9 29.8 10.5 30 12 30c12 0 19-9 19-21 0-1.1-.1-2.1-.3-3H29z" fill="#22c55e"/>
+          <path d="M8 29c4.5-6.5 11-12 19-16" stroke="#12263a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="brand-name">EcoHuella</span>
+      </div>
+
+      <div class="university-badge" aria-label="Institución">UNIVERSIDAD</div>
+    </div>
+
+    <!-- NAVEGACIÓN ENTRE LOS 3 SEGMENTOS -->
+    <nav class="segment-nav" aria-label="Selección de segmento de usuario" role="tablist">
+      <button
+        type="button"
+        class="nav-tab active"
+        role="tab"
+        id="tab-estudiantes"
+        aria-selected="true"
+        aria-controls="view-estudiantes"
+        data-target="view-estudiantes">
+        1. Estudiantes
+      </button>
+      <button
+        type="button"
+        class="nav-tab"
+        role="tab"
+        id="tab-trabajadores"
+        aria-selected="false"
+        aria-controls="view-trabajadores"
+        data-target="view-trabajadores">
+        2. Trabajadores
+      </button>
+      <button
+        type="button"
+        class="nav-tab"
+        role="tab"
+        id="tab-profesores"
+        aria-selected="false"
+        aria-controls="view-profesores"
+        data-target="view-profesores">
+        3. Profesores
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         PANTALLA 1: SEGMENTO ESTUDIANTES
+    ========================================================== -->
+    <section id="view-estudiantes" class="view-panel active" role="tabpanel" aria-labelledby="tab-estudiantes">
+      <div class="view-header">
+        <div>
+          <h1>Panel del Estudiante</h1>
+          <p class="subtitle">Registra tu sección, elige tu transporte y sigue las novedades de tu docente.</p>
+        </div>
+        <!-- Botón estrella para compartir avance -->
+        <button
+          type="button"
+          class="btn-star-share"
+          data-share-context="estudiante"
+          aria-label="Compartir mi avance de estudiante">
+          <span class="star-shape" aria-hidden="true">★</span>
+          <span class="star-text">Compartir avance</span>
+        </button>
+      </div>
+
+      <div class="grid-two-cols">
+        <!-- Columna izquierda: Huella, Sección y Transporte -->
+        <div class="stack">
+          <article class="card">
+            <h2>Tu Huella de Carbono Semanal</h2>
+            <div class="metric-row">
+              <div>
+                <span class="metric-value" id="student-co2">4.2</span>
+                <span class="metric-unit">kg CO₂e</span>
+              </div>
+              <span class="status-pill status-good" id="student-status">Nivel Bajo</span>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-label="Nivel de huella de carbono" aria-valuemin="0" aria-valuemax="20" aria-valuenow="4.2" id="student-progress-bar">
+              <div class="progress-fill" id="student-progress-fill" style="width: 21%;"></div>
+            </div>
+
+            <!-- Simulación de Asistente IA con control humano -->
+            <div class="ai-tip" aria-live="polite">
+              <strong>Sugerencia Eco-IA:</strong>
+              <span id="student-ai-tip">¡Excelente elección! Al usar transporte sostenible ahorras aprox. 10.8 kg de CO₂ esta semana.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Tu Sección y Medio de Transporte</h2>
+            <form id="student-form" novalidate>
+              <div class="form-group">
+                <label for="student-section">Ingresa tu sección (ej. ISI-402)</label>
+                <div class="inline-field">
+                  <input type="text" id="student-section" name="section" placeholder="Ej. ISI-402" value="ISI-402" required maxlength="15">
+                  <button type="submit" class="btn-secondary">Guardar sección</button>
+                </div>
+                <small class="field-feedback" id="section-feedback" aria-live="polite"></small>
+              </div>
+            </form>
+
+            <fieldset class="transport-fieldset">
+              <legend>Selecciona tu medio de transporte principal</legend>
+              <div class="transport-options" role="radiogroup" aria-label="Medio de transporte">
+                <button type="button" class="transport-btn" data-transport="Caminando" data-co2="0.0" aria-pressed="false">
+                  <span class="t-icon" aria-hidden="true">🚶</span>
+                  <span>Caminando</span>
+                  <small>0.0 kg CO₂</small>
+                </button>
+                <button type="button" class="transport-btn" data-transport="Bicicleta" data-co2="0.4" aria-pressed="false">
+                  <span class="t-icon" aria-hidden="true">🚲</span>
+                  <span>Bicicleta</span>
+                  <small>0.4 kg CO₂</small>
+                </button>
+                <button type="button" class="transport-btn active" data-transport="Transporte público" data-co2="4.2" aria-pressed="true">
+                  <span class="t-icon" aria-hidden="true">🚌</span>
+                  <span>Bus / Metro</span>
+                  <small>4.2 kg CO₂</small>
+                </button>
+                <button type="button" class="transport-btn" data-transport="Auto compartido" data-co2="8.5" aria-pressed="false">
+                  <span class="t-icon" aria-hidden="true">🚗</span>
+                  <span>Auto compartido</span>
+                  <small>8.5 kg CO₂</small>
+                </button>
+                <button type="button" class="transport-btn" data-transport="Auto propio" data-co2="15.0" aria-pressed="false">
+                  <span class="t-icon" aria-hidden="true">🚘</span>
+                  <span>Auto propio</span>
+                  <small>15.0 kg CO₂</small>
+                </button>
+              </div>
+            </fieldset>
+          </article>
+        </div>
+
+        <!-- Columna derecha: "El profesor dijo:" estilo mensajería -->
+        <article class="card chat-card">
+          <div class="chat-header">
+            <div>
+              <h2>El profesor dijo:</h2>
+              <p class="chat-subtitle">Últimas publicaciones del docente • Sección <strong id="chat-section-label">ISI-402</strong></p>
+            </div>
+            <span class="online-dot" title="Canal activo">En línea</span>
+          </div>
+
+          <div class="chat-messages" id="teacher-chat-feed" aria-live="polite" aria-label="Mensajes del profesor">
+            <!-- Se renderizan dinámicamente desde app.js -->
+          </div>
+
+          <div class="chat-footer-note">
+            <span>Reacciona a un aviso para confirmar lectura con tu docente.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: SEGMENTO TRABAJADORES (TODOS MENOS PROFESORES)
+    ========================================================== -->
+    <section id="view-trabajadores" class="view-panel" role="tabpanel" aria-labelledby="tab-trabajadores" hidden>
+      <div class="view-header">
+        <div>
+          <h1>Panel de Trabajadores Universitarios</h1>
+          <p class="subtitle">Controla los gastos mensuales y el avance ecológico de tu área operativa.</p>
+        </div>
+        <!-- Botón estrella para compartir avance de área -->
+        <button
+          type="button"
+          class="btn-star-share"
+          data-share-context="trabajador"
+          aria-label="Compartir avance del área">
+          <span class="star-shape" aria-hidden="true">★</span>
+          <span class="star-text">Compartir área</span>
+        </button>
+      </div>
+
+      <div class="grid-two-cols">
+        <!-- Apartado 1: Gastos mensuales -->
+        <article class="card">
+          <h2>Gastos Mensuales del Área</h2>
+          <p class="muted">Registra y monitorea consumos operativos con impacto en la huella de carbono.</p>
+
+          <form id="expense-form" class="expense-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expense-category">Rubro de gasto</label>
+                <select id="expense-category" required>
+                  <option value="Energía eléctrica">Energía eléctrica</option>
+                  <option value="Papelería e impresiones">Papelería e impresiones</option>
+                  <option value="Agua y limpieza">Agua y limpieza</option>
+                  <option value="Movilidad / Combustible">Movilidad / Combustible</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="expense-amount">Monto mensual (S/)</label>
+                <input type="number" id="expense-amount" min="1" step="0.5" placeholder="Ej. 350" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-secondary">Agregar gasto mensual</button>
+            <small class="field-feedback" id="expense-feedback" aria-live="polite"></small>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Tabla de gastos mensuales">
+              <thead>
+                <tr>
+                  <th>Rubro</th>
+                  <th>Monto (S/)</th>
+                  <th>Impacto CO₂</th>
+                </tr>
+              </thead>
+              <tbody id="expense-table-body">
+                <!-- Renderizado por JS -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>Total mensual</th>
+                  <th id="expense-total-money">S/ 0.00</th>
+                  <th id="expense-total-co2">0.0 kg</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+
+        <!-- Apartado 2: Avance como área -->
+        <article class="card">
+          <h2>Avance por Área de Trabajo</h2>
+          <div class="form-group">
+            <label for="worker-area-select">Selecciona tu área</label>
+            <select id="worker-area-select">
+              <option value="Área de Seguridad">Área de Seguridad</option>
+              <option value="Mantenimiento y Jardinería">Mantenimiento y Jardinería</option>
+              <option value="Administración y Finanzas">Administración y Finanzas</option>
+              <option value="Biblioteca Central">Biblioteca Central</option>
+            </select>
+          </div>
+
+          <div class="area-summary" id="area-summary-box">
+            <div class="metric-row">
+              <div>
+                <span class="metric-label">Meta de reducción alcanzada</span>
+                <div class="metric-value" id="area-progress-pct">78%</div>
+              </div>
+              <span class="status-pill status-good" id="area-badge">En meta</span>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-label="Avance ecológico del área" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" id="area-progress-bar">
+              <div class="progress-fill" id="area-progress-fill" style="width: 78%;"></div>
+            </div>
+
+            <ul class="checklist" id="area-actions-list">
+              <!-- Acciones del área renderizadas por JS -->
+            </ul>
+          </div>
+
+          <div class="ai-tip">
+            <strong>Recomendación Eco-IA para el área:</strong>
+            <span id="area-ai-tip">Apagar luminarias de pasillos con sensores puede reducir 12% adicional el gasto eléctrico.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: SEGMENTO PROFESORES
+    ========================================================== -->
+    <section id="view-profesores" class="view-panel" role="tabpanel" aria-labelledby="tab-profesores" hidden>
+      <div class="view-header">
+        <div>
+          <h1>Panel del Profesor</h1>
+          <p class="subtitle">Supervisa el avance de tus alumnos por curso y comparte logros a nivel sección.</p>
+        </div>
+        <!-- Botón estrella para compartir logro a nivel sección -->
+        <button
+          type="button"
+          class="btn-star-share"
+          data-share-context="profesor"
+          aria-label="Compartir logro a nivel sección">
+          <span class="star-shape" aria-hidden="true">★</span>
+          <span class="star-text">Compartir logro</span>
+        </button>
+      </div>
+
+      <div class="grid-two-cols">
+        <!-- Selección de curso y avance de alumnos -->
+        <article class="card">
+          <h2>Avance de Alumnos por Curso</h2>
+          <div class="form-group">
+            <label for="teacher-course-select">Selecciona un curso</label>
+            <select id="teacher-course-select">
+              <option value="HCI-402">Interacción Humano-Computador (Sección ISI-402)</option>
+              <option value="ADS-301">Análisis y Diseño de Sistemas (Sección ISI-301)</option>
+              <option value="SUST-105">Desarrollo Sostenible Universitario (Sección GEN-105)</option>
+            </select>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-label">Huella promedio</span>
+              <strong id="course-avg-co2">3.1 kg CO₂</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Alumnos activos</span>
+              <strong id="course-active-students">4 / 4</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Logro de sección</span>
+              <strong id="course-achievement">84% Eco</strong>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Avance de estudiantes del curso">
+              <thead>
+                <tr>
+                  <th>Alumno</th>
+                  <th>Transporte</th>
+                  <th>Huella</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="course-students-body">
+                <!-- Renderizado por JS -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Publicar en "El profesor dijo:" (conectado con Pantalla 1) -->
+        <article class="card">
+          <h2>Publicar en "El profesor dijo:"</h2>
+          <p class="muted">Los mensajes que publiques aquí aparecerán al instante en el chat de la vista de Estudiantes.</p>
+
+          <form id="teacher-post-form" novalidate>
+            <div class="form-group">
+              <label for="teacher-name">Tu nombre docente</label>
+              <input type="text" id="teacher-name" value="Prof. Carlos Mendoza" required>
+            </div>
+            <div class="form-group">
+              <label for="teacher-message">Mensaje o reto ecológico para la sección</label>
+              <textarea id="teacher-message" rows="4" placeholder="Ej. ¡Felicidades sección! Si llegamos a 90% de transporte sostenible esta semana ganamos insignia verde." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Enviar mensaje a la sección</button>
+            <small class="field-feedback" id="teacher-post-feedback" aria-live="polite"></small>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL INTERACTIVO DE COMPARTIR (CONTROL HUMANO)
+  ========================================================== -->
+  <div class="modal-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="share-modal-title">★ Compartir Avance EcoHuella</h2>
+        <button type="button" class="modal-close" id="close-share-modal" aria-label="Cerrar ventana de compartir">✕</button>
+      </div>
+
+      <p class="share-preview" id="share-preview-text"></p>
+
+      <form id="share-form" novalidate>
+        <fieldset class="recipient-fieldset">
+          <legend>Elige con quién deseas compartir (Control del usuario)</legend>
+          <div id="share-recipients-list" class="recipient-list">
+            <!-- Opciones generadas dinámicamente según el segmento -->
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="share-note">Mensaje opcional</label>
+          <input type="text" id="share-note" placeholder="Ej. ¡Sigamos reduciendo nuestra huella en la universidad!">
+        </div>
+
+        <small class="field-feedback" id="share-feedback" aria-live="polite"></small>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancel-share-btn">Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar y compartir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST GLOBAL -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
